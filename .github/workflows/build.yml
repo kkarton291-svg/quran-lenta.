@@ -9,10 +9,12 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: flutter create --platforms=android --project-name quran_lenta .
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: sed -i 's|android:label="[^"]*"|android:label="Куран"|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
+      - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
